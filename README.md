@@ -1,58 +1,93 @@
-# IP Subnet (Classfull) Calculator
+# IP Subnet Calculator
 
-A robust Windows Forms application built with **C#** and **.NET** for calculating IPv4 Classful Subnetting. This tool simplifies networking tasks by instantly determining IP classes, subnets, hosts, binary values, and CIDR masks, along with generating exportable HTML subnetting reports.
+IP Subnet Calculator is a Windows desktop application for exploring classful IPv4 networks, calculating subnet information, and generating an HTML subnet report.
 
----
-## 🛑 Usage & Licensing Notice
-This repository is **source-available for educational purposes only**. 
+## Features
 
-* **What you CAN do:** Feel free to clone this repository, run it locally, explore the architecture, and use it to learn or evaluate my coding style.
-* **What you CANNOT do:** You are strictly prohibited from re-distributing, republishing, or commercializing this software or its source code anywhere else. 
----
+- Enter IPv4 addresses in four octets.
+- Display the address class and network type.
+- Convert IP and subnet-mask octets to binary.
+- Adjust the subnet prefix with a slider or CIDR dropdown.
+- Calculate subnet bits, host bits, subnet count, block size, and usable hosts.
+- Generate and preview a detailed subnet table.
+- Open the generated HTML report or export it to another location.
+- Preserve panel-collapse preferences in Windows Registry under `HKEY_CURRENT_USER\SOFTWARE\Suncoders\IPSubnet`.
 
-## 🚀 Features
+## Requirements
 
-* **IP Address Section:** Automatically detects IP Class (A, B, or C), network type (Public vs. Private), and provides real-time binary conversions for each octet.
-* **Dynamic Subnet Masking:** Visual slider and dropdown selections for CIDR notation (`/24` to `/30`), updating the subnet mask dynamically.
-* **Sub Network Breakdown:** 
-  * Calculates **Subnet bits** and **Host bits**.
-  * Displays total available **Subnets** and **Hosts per subnet**.
-  * Shows explicit binary breakdown of the masking bits (`11111111 ... 1111[0000]`).
-* **HTML Export:** Export full, well-structured subnet sheets to HTML reports with a single click.
+- Windows 10 or later
+- .NET 10 SDK
+- Visual Studio 2026 or a compatible MSBuild environment
+- Microsoft Edge WebView2 Runtime
+- Windows SDK 10.0.26100 or compatible tooling for MSIX packaging
 
----
+The application project targets `net10.0-windows7.0` and uses Windows Forms.
 
-## 🛠️ Built With
+## Build and Run
 
-* **Language:** C#
-* **Framework:** .NET 
-* **UI Technology:** Windows Forms (WinForms)
+Restore and build the desktop application:
 
----
+```powershell
+dotnet restore IPSubnet.sln --runtime win-x64
+dotnet build IPSubnet\IPSubnet.csproj --configuration Debug --runtime win-x64
+dotnet run --project IPSubnet\IPSubnet.csproj
+```
 
-## 💻 Getting Started
+In Visual Studio:
 
-### Prerequisites
-* [Visual Studio](https://visualstudio.microsoft.com/) (2022 or newer recommended)
-* .NET Framework SDK / .NET SDK installed
+1. Open `IPSubnet.sln`.
+2. Select the `IPSubnet` project and an `x64` or `Any CPU` configuration.
+3. Press **F5** to build and run.
 
-### Installation & Running
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/sunjit41/IP-Subnet.git]
-   ```
-2. Open the solution file (`.sln`) in Visual Studio.
-3. Build and Run the project (`F5`).
+## Usage
 
----
+1. Enter an IPv4 address.
+2. Use the subnet-mask controls or CIDR selector to choose a prefix.
+3. Review the IP class, public/private/loopback type, binary values, and subnet totals.
+4. Select **Show Sub Networks** to calculate the network list.
+5. Use **Report** to open the generated HTML file or **Export** to save a copy.
 
-## 📊 Usage Guide
+Generated reports are stored temporarily in:
 
-1. **Enter IP Address:** Input your desired IP address into the designated text fields.
-2. **Select Subnet Mask:** Use the slider or dropdown (`/28`, etc.) to define your subnet requirements.
-3. **Analyze:** View instant calculations for subnets, available hosts, and bit allocations.
-4. **Generate Report:** Click on **Show Sub Networks** to inspect the networks and export your structured HTML report.
+```text
+<User Profile>\Downloads\IPSubnet\subnets.html
+```
 
----
+## Repository Layout
 
+| Path | Purpose |
+|---|---|
+| `IPSubnet/` | Windows Forms application source |
+| `IPSubnet/ClassFull.cs` | Main calculator form and subnet calculations |
+| `IPSubnet/ReportForm.cs` | Subnet report generation and WebView2 preview |
+| `IPSubnet/IpAddressFormat.cs` | IPv4 address and binary representation model |
+| `IPSubnet/SubnetMaskFormat.cs` | Subnet-mask, wildcard, block-size, and bit model |
+| `IPSubnetPack/` | Windows Application Packaging/MSIX project |
+| `.github/workflows/deploy.yml` | Microsoft Store build and publish workflow |
+| `msstore.json` | Microsoft Store publication identifiers |
 
+See [Project Documentation](docs/project-documentation.md) for architecture and development details.
+
+## Microsoft Store Packaging
+
+The `IPSubnetPack` project packages `IPSubnet` as an MSIX application. The packaged application is configured as `Sunjit41.IPSubnet` in `IPSubnetPack/Package.appxmanifest`.
+
+The publish workflow:
+
+- runs on `windows-latest`;
+- uses .NET SDK 10;
+- restores and builds the solution for `win-x64`;
+- creates an Store-upload package; and
+- publishes with the Microsoft Store CLI.
+
+Publishing requires repository secrets for Azure AD client authentication:
+
+- `AZURE_AD_CLIENT_ID`
+- `AZURE_AD_TENANT_ID`
+- `AZURE_AD_SECRET`
+
+Do not commit authentication secrets or certificates to the repository.
+
+## License
+
+This repository is source-available for personal educational, learning, and evaluation use. Redistribution, publication, sublicensing, sale, rental, and commercial use are restricted. See [LICENSE.md](LICENSE.md) for the complete terms.
