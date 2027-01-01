@@ -4,7 +4,7 @@ IP Subnet Calculator is a Windows desktop application for exploring classful IPv
 
 ## Features
 
-- Enter IPv4 addresses in four octets.
+- Enter IPv4 addresses in 4 octets.
 - Display the address class and network type.
 - Convert IP and subnet-mask octets to binary.
 - Adjust the subnet prefix with a slider or CIDR dropdown.
