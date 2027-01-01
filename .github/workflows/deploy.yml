@@ -32,7 +32,7 @@ jobs:
         
     - name: Configure Microsoft Store Developer CLI
       env:
-        STORE_SELLER_ID: "71282630"
+        STORE_SELLER_ID: ${{ secrets.SELLER_ID }}
         STORE_PRODUCT_ID: "9NTR4840KOR6"
         STORE_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
         SUBMISSION_CLIENT_ID: ${{ secrets.AZURE_AD_CLIENT_ID }}

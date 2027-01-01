@@ -143,6 +143,7 @@ The publish step uses:
 - `AZURE_AD_CLIENT_ID`
 - `AZURE_AD_TENANT_ID`
 - `AZURE_AD_SECRET`
+- `SELLER_ID`
 
 Store identifiers are present in `msstore.json`. These values identify the Microsoft Store seller and product; they are not authentication secrets.
 

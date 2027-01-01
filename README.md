@@ -85,6 +85,7 @@ Publishing requires repository secrets for Azure AD client authentication:
 - `AZURE_AD_CLIENT_ID`
 - `AZURE_AD_TENANT_ID`
 - `AZURE_AD_SECRET`
+- `SELLER_ID`
 
 Do not commit authentication secrets or certificates to the repository.
 
