@@ -1,8 +1,7 @@
 name: Publish to Microsoft Store
 
 on:
-  push:
-    workflow_dispatch: # Triggers only when you manually click "Run workflow"
+  workflow_dispatch: # Triggers only when you manually click "Run workflow"
 jobs:
   build-and-publish:
     runs-on: windows-latest
