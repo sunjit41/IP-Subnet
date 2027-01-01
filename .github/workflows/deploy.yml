@@ -54,4 +54,4 @@ jobs:
           throw "No .msixupload or .msix package was found under IPSubnetPack\AppPackages."
         }
 
-        msstore publish $PWD --inputFile $package.FullName --appId $env:STORE_PRODUCT_ID
+        msstore publish $PWD --inputDirectory (Split-Path -Parent $package.FullName) --appId $env:STORE_PRODUCT_ID
