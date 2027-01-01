@@ -134,7 +134,9 @@ The `.github/workflows/deploy.yml` workflow runs after a push to `main` or throu
 3. restores the solution for `win-x64`;
 4. installs the Microsoft Store Developer CLI;
 5. builds and packages the application; and
-6. invokes `msstore publish`.
+6. configures the Microsoft Store Developer CLI with the tenant, seller, client ID, and client secret;
+7. locates the generated `.msixupload` or `.msix` package; and
+8. invokes `msstore publish`.
 
 The publish step uses:
 

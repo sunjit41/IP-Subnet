@@ -30,9 +30,28 @@ jobs:
       run: |
         msbuild IPSubnet.sln /p:Configuration=Release /p:Platform=x64 /p:AppxBundle=Always /p:UapAppxPackageBuildMode=StoreUpload /p:AppxPackageSigningEnabled=false /p:RuntimeIdentifier=win-x64
         
+    - name: Configure Microsoft Store Developer CLI
+      env:
+        STORE_SELLER_ID: "71282630"
+        STORE_PRODUCT_ID: "9NTR4840KOR6"
+        STORE_TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
+        SUBMISSION_CLIENT_ID: ${{ secrets.AZURE_AD_CLIENT_ID }}
+        SUBMISSION_SECRET: ${{ secrets.AZURE_AD_SECRET }}
+      run: |
+        msstore reconfigure --tenantId $env:STORE_TENANT_ID --sellerId $env:STORE_SELLER_ID --clientId $env:SUBMISSION_CLIENT_ID --clientSecret $env:SUBMISSION_SECRET
+
     - name: Authenticate and Publish to Microsoft Store
       env:
         SUBMISSION_SECRET: ${{ secrets.AZURE_AD_SECRET }}
+        STORE_PRODUCT_ID: "9NTR4840KOR6"
       run: |
-        # BULLETPROOF: Provide authentication keys explicitly. The CLI will now natively read sellerId/productId from your renamed msstore.json file
-        msstore publish --inputDirectory ".\IPSubnetPack\AppPackages" --clientId ${{ secrets.AZURE_AD_CLIENT_ID }} --tenantId ${{ secrets.AZURE_AD_TENANT_ID }} --clientSecret $env:SUBMISSION_SECRET
+        $package = Get-ChildItem -Path ".\IPSubnetPack\AppPackages" -Recurse -File |
+          Where-Object { $_.Extension -in ".msixupload", ".msix" } |
+          Sort-Object LastWriteTime -Descending |
+          Select-Object -First 1
+
+        if ($null -eq $package) {
+          throw "No .msixupload or .msix package was found under IPSubnetPack\AppPackages."
+        }
+
+        msstore publish $PWD --inputFile $package.FullName --appId $env:STORE_PRODUCT_ID
